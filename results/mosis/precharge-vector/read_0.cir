@@ -1,0 +1,37 @@
+6T SRAM: read_0; WPD=0.63u WAX=0.18u WPU=0.18u
+.include "model_cache/mosistsmc180.sp"
+.param VSUP=1.8
+.temp 27
+.options reltol=1e-5 abstol=1e-13 vntol=1e-8
+* Six-transistor SRAM cell, 0.18 um nominal gate length.
+* Terminal order: Q QB BL BLB WL VDD VSS
+* NMOS and PMOS resolve to the MOS model identifiers in the supplied model card.
+.subckt SRAM_HALF OUT IN BL WL VDD VSS params: WPD=0.63u WAX=0.18u WPU=0.18u LCH=0.18u LDIF=0.20u
+MPU OUT IN VDD VDD PMOS W={WPU} L={LCH} AD={WPU*LDIF} AS={WPU*LDIF} PD={2*(WPU+LDIF)} PS={2*(WPU+LDIF)}
+MPD OUT IN VSS VSS NMOS W={WPD} L={LCH} AD={WPD*LDIF} AS={WPD*LDIF} PD={2*(WPD+LDIF)} PS={2*(WPD+LDIF)}
+MAX BL WL OUT VSS NMOS W={WAX} L={LCH} AD={WAX*LDIF} AS={WAX*LDIF} PD={2*(WAX+LDIF)} PS={2*(WAX+LDIF)}
+.ends SRAM_HALF
+
+.subckt SRAM6T Q QB BL BLB WL VDD VSS params: WPD=0.63u WAX=0.18u WPU=0.18u LCH=0.18u LDIF=0.20u
+XLEFT Q QB BL WL VDD VSS SRAM_HALF WPD={WPD} WAX={WAX} WPU={WPU} LCH={LCH} LDIF={LDIF}
+XRIGHT QB Q BLB WL VDD VSS SRAM_HALF WPD={WPD} WAX={WAX} WPU={WPU} LCH={LCH} LDIF={LDIF}
+.ends SRAM6T
+
+Vrail vdd 0 {VSUP}
+Vword wl 0 PWL(0 0 5n 0 5.2n {VSUP} 15n {VSUP} 15.2n 0)
+VsupplySense vdd cvdd 0
+VblSense sb0 bl 0
+VblbSense sb1 blb 0
+Vpre pre 0 PWL(0 {VSUP} 3.5n {VSUP} 3.7n 0)
+Spre0 sb0 vdd pre 0 PRE
+Spre1 sb1 vdd pre 0 PRE
+.model PRE SW(Ron=25 Roff=1e12 Vt=0.9 Vh=0.05)
+Cbl0 sb0 0 1e-13
+Cbl1 sb1 0 1e-13
+Xcell q qb bl blb wl cvdd 0 SRAM6T WPD=0.63u WAX=0.18u WPU=0.18u
+Cq q 0 2e-15
+Cqb qb 0 2e-15
+.ic v(q)=0.0 v(qb)=1.8 v(sb0)=1.8 v(sb1)=1.8
+.save time v(pre) v(wl) v(q) v(qb) v(bl) v(blb) i(vsupplysense) i(vblsense) i(vblbsense)
+.tran 2.5p 25n 0 2.5p uic
+.end

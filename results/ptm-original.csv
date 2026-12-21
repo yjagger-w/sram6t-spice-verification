@@ -1,0 +1,8 @@
+metric,unit,original_ptm
+worst_access_ns,ns,0.06200218194538258
+hold_snm_mV,mV,463.08783137639404
+read_snm_mV,mV,279.837056468778
+worst_read_peak_uA,uA,114.49286838265064
+worst_write_peak_uA,uA,172.79997707604699
+worst_hold_leak_uA,uA,0.0009273197494036888
+worst_write_flip_ns,ns,0.179215356510346

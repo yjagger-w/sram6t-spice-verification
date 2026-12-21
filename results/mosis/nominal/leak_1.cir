@@ -1,0 +1,29 @@
+6T SRAM: leak_1; WPD=0.63u WAX=0.18u WPU=0.18u
+.include "model_cache/mosistsmc180.sp"
+.param VSUP=1.8
+.temp 27
+.options reltol=1e-5 abstol=1e-13 vntol=1e-8
+* Six-transistor SRAM cell, 0.18 um nominal gate length.
+* Terminal order: Q QB BL BLB WL VDD VSS
+* NMOS and PMOS resolve to the MOS model identifiers in the supplied model card.
+.subckt SRAM_HALF OUT IN BL WL VDD VSS params: WPD=0.63u WAX=0.18u WPU=0.18u LCH=0.18u LDIF=0.20u
+MPU OUT IN VDD VDD PMOS W={WPU} L={LCH} AD={WPU*LDIF} AS={WPU*LDIF} PD={2*(WPU+LDIF)} PS={2*(WPU+LDIF)}
+MPD OUT IN VSS VSS NMOS W={WPD} L={LCH} AD={WPD*LDIF} AS={WPD*LDIF} PD={2*(WPD+LDIF)} PS={2*(WPD+LDIF)}
+MAX BL WL OUT VSS NMOS W={WAX} L={LCH} AD={WAX*LDIF} AS={WAX*LDIF} PD={2*(WAX+LDIF)} PS={2*(WAX+LDIF)}
+.ends SRAM_HALF
+
+.subckt SRAM6T Q QB BL BLB WL VDD VSS params: WPD=0.63u WAX=0.18u WPU=0.18u LCH=0.18u LDIF=0.20u
+XLEFT Q QB BL WL VDD VSS SRAM_HALF WPD={WPD} WAX={WAX} WPU={WPU} LCH={LCH} LDIF={LDIF}
+XRIGHT QB Q BLB WL VDD VSS SRAM_HALF WPD={WPD} WAX={WAX} WPU={WPU} LCH={LCH} LDIF={LDIF}
+.ends SRAM6T
+
+Vrail vdd 0 {VSUP}
+Vword wl 0 0
+VsupplySense vdd cvdd 0
+VblSense vdd bl 0
+VblbSense vdd blb 0
+Xcell q qb bl blb wl cvdd 0 SRAM6T WPD=0.63u WAX=0.18u WPU=0.18u
+.nodeset v(q)=1.8 v(qb)=0
+.save v(q) v(qb) i(vsupplysense) i(vblsense) i(vblbsense)
+.op
+.end

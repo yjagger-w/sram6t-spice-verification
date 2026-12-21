@@ -1,0 +1,182 @@
+{
+  "model": "moodle",
+  "sha256": "57005bf60e2d3e6826c08c22fdb8688b9af84b199706c50a5350f747df11233c",
+  "version": "stderr Warning: can't find the initialization file spinit.\nstdout ******\nstdout ** ngspice-44.2 shared library\nstdout ** Creation Date: Jan 11 2025   14:16:40\nstdout ******\nstdout ******\nstdout ** ngspice-44.2 : Circuit level simulation program\nstdout ** Compiled with KLU Direct Linear Solver\nstdout ** The U. C. Berkeley CAD Group\nstdout ** Copyright 1985-1994, Regents of the University of California.\nstdout ** Copyright 2001-2024, The ngspice team.\nstdout ** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\nstdout ** Please file your bug-reports at https://ngspice.sourceforge.io/bugrep.html\nstdout ** Creation Date: Jan 11 2025   14:16:40\nstdout ******",
+  "nominal": {
+    "read_snm_mV": 359.4196519793939,
+    "hold_snm_mV": 590.2282936859767,
+    "worst_access_ns": 0.06743899533522,
+    "worst_write_flip_ns": 0.14978280590827892,
+    "worst_read_peak_uA": 127.81968007169465,
+    "worst_write_peak_uA": 164.27941118140308,
+    "worst_hold_leak_uA": 4.957726300841247e-05
+  },
+  "thresholds": {
+    "access_under_200_ns": true,
+    "hold_and_read_snm_over_30_mV": true,
+    "read_and_write_peak_at_most_200_uA": true,
+    "standby_leak_under_1_uA": true
+  },
+  "per_case": {
+    "write_0": {
+      "write_flip_ns": 0.14978280590827892,
+      "peak_uA": 164.27941118140308,
+      "vdd_peak_uA": 66.11364661469113,
+      "q_before_V": 1.799999668403286,
+      "qb_before_V": 1.9480161104833947e-08,
+      "q_after_V": 5.694241125877159e-09,
+      "qb_after_V": 1.7999998068063947,
+      "wl_before_V": 0.0,
+      "wl_after_V": 0.0,
+      "bl_before_V": 7.797341070879653e-10,
+      "blb_before_V": 1.7999999990402589,
+      "bl_at_10ns_V": 8.629305062956797e-11,
+      "blb_at_10ns_V": 1.7999999998199998,
+      "wl_half_rise_ns": 5.1000000000000005
+    },
+    "write_1": {
+      "write_flip_ns": 0.1497828059082665,
+      "peak_uA": 164.2794111811814,
+      "vdd_peak_uA": 66.11364661448049,
+      "q_before_V": 1.948015581512349e-08,
+      "qb_before_V": 1.7999996684032353,
+      "q_after_V": 1.7999998068069982,
+      "qb_after_V": 5.694254595624228e-09,
+      "wl_before_V": 0.0,
+      "wl_after_V": 0.0,
+      "bl_before_V": 1.7999999990402586,
+      "blb_before_V": 7.797341075333251e-10,
+      "bl_at_10ns_V": 1.7999999998199994,
+      "blb_at_10ns_V": 8.629314739172841e-11,
+      "wl_half_rise_ns": 5.1000000000000005
+    },
+    "read_0": {
+      "access_ns": 0.0674389953349123,
+      "peak_uA": 127.81968007169465,
+      "vdd_peak_uA": 1.023414916441286,
+      "disturb_mV": 144.72974133363198,
+      "q_before_V": 1.9429999199849224e-08,
+      "qb_before_V": 1.7999998068059062,
+      "q_after_V": 5.1633026951228035e-09,
+      "qb_after_V": 1.7999998068063396,
+      "wl_before_V": 0.0,
+      "wl_after_V": 0.0,
+      "bl_before_V": 1.7999997708442466,
+      "blb_before_V": 1.7999999570214316,
+      "bl_at_10ns_V": 7.3830849279784736e-06,
+      "blb_at_10ns_V": 1.8021157142262663,
+      "wl_half_rise_ns": 5.1000000000000005,
+      "sense_at_ns": 5.167438995334913,
+      "sense_bl_minus_blb_mV": -49.99999999999989,
+      "sensed_bit": 0,
+      "sense_signed_at_10ns_mV": 1802.1083311413383,
+      "retained_after_read": true
+    },
+    "read_1": {
+      "access_ns": 0.06743899533522,
+      "peak_uA": 127.81968007169465,
+      "vdd_peak_uA": 1.023414916376462,
+      "disturb_mV": 144.72974133362135,
+      "q_before_V": 1.7999998068057936,
+      "qb_before_V": 1.943000693913264e-08,
+      "q_after_V": 1.79999980680731,
+      "qb_after_V": 5.16331543948618e-09,
+      "wl_before_V": 0.0,
+      "wl_after_V": 0.0,
+      "bl_before_V": 1.799999957021333,
+      "blb_before_V": 1.799999770844401,
+      "bl_at_10ns_V": 1.8021157142256494,
+      "blb_at_10ns_V": 7.383084927041977e-06,
+      "wl_half_rise_ns": 5.1000000000000005,
+      "sense_at_ns": 5.16743899533522,
+      "sense_bl_minus_blb_mV": 50.00000000000035,
+      "sensed_bit": 1,
+      "sense_signed_at_10ns_mV": 1802.1083311407224,
+      "retained_after_read": true
+    },
+    "hold_0": {
+      "hold_transient_peak_uA": 0.008511219550479497,
+      "q_before_V": 1.948027460187157e-08,
+      "qb_before_V": 1.799999806739538,
+      "q_after_V": 1.943000128246837e-08,
+      "qb_after_V": 1.7999998068058118,
+      "wl_before_V": 0.0,
+      "wl_after_V": 0.0,
+      "bl_before_V": 1.8,
+      "blb_before_V": 1.8,
+      "bl_at_10ns_V": 1.8,
+      "blb_at_10ns_V": 1.8,
+      "wl_max_V": 0.0,
+      "q_min_V": -0.0027913953342959194,
+      "q_max_V": 0.16546284116465929,
+      "qb_min_V": 1.7999997962588266,
+      "qb_max_V": 2.022876930727523,
+      "leak_uA": 4.957725894534402e-05
+    },
+    "hold_1": {
+      "hold_transient_peak_uA": 0.00851121954620511,
+      "q_before_V": 1.799999806738828,
+      "qb_before_V": 1.948026089556681e-08,
+      "q_after_V": 1.7999998068057417,
+      "qb_after_V": 1.9429992796276788e-08,
+      "wl_before_V": 0.0,
+      "wl_after_V": 0.0,
+      "bl_before_V": 1.8,
+      "blb_before_V": 1.8,
+      "bl_at_10ns_V": 1.8,
+      "blb_at_10ns_V": 1.8,
+      "wl_max_V": 0.0,
+      "q_min_V": 1.7999997962590475,
+      "q_max_V": 2.022876930727521,
+      "qb_min_V": -0.002791395334284963,
+      "qb_max_V": 0.16546284116465945,
+      "leak_uA": 4.957726300841247e-05
+    },
+    "snm_hold": {
+      "snm_mV": 590.2282936859767,
+      "squares_V": [
+        [
+          0.024659598902073743,
+          0.8735845077871346,
+          0.5902282936859767
+        ],
+        [
+          0.8735845077871346,
+          0.024659598902073743,
+          0.5902282936859767
+        ]
+      ]
+    },
+    "snm_read": {
+      "snm_mV": 359.4196519793939,
+      "squares_V": [
+        [
+          0.2221625725984409,
+          1.2466421647279249,
+          0.3594196519793939
+        ],
+        [
+          1.2466421647279247,
+          0.222162572598441,
+          0.3594196519793939
+        ]
+      ]
+    },
+    "leak_0": {
+      "q_V": 1.9429997810098008e-08,
+      "qb_V": 1.7999998068071803,
+      "i_vdd_uA": 2.6782548381798923e-05,
+      "i_bl_uA": 1.9194701383895563e-05,
+      "i_blb_uA": 3.6000091796495326e-06,
+      "leak_uA": 4.957725894534402e-05
+    },
+    "leak_1": {
+      "q_V": 1.7999998068070702,
+      "qb_V": 1.9429997810103686e-08,
+      "i_vdd_uA": 2.6782552444867378e-05,
+      "i_bl_uA": 3.6000091796495326e-06,
+      "i_blb_uA": 1.9194701383895563e-05,
+      "leak_uA": 4.957726300841247e-05
+    }
+  }
+}

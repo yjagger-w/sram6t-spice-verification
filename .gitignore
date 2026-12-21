@@ -1,0 +1,11 @@
+/moodle/
+/ptm/
+/model_cache/
+*.sp
+*.pm
+*.dll
+*.raw
+*.log
+__pycache__/
+.venv/
+.env*
